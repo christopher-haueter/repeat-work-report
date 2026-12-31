@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Repeat work report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>/* STYLE */</style>
+</head>
+<body>
+<p class="band notice"><b>Repeat work report, a work sample.</b> The data is made up. The page was built with AI coding agents. The suggestions were prepared in advance with Claude, not written live.</p>
+
+<main>
+<header class="band top">
+  <h1 id="finding"></h1>
+  <p id="summary"></p>
+</header>
+
+<section class="band controls" aria-label="Numbers and filters">
+  <div><label for="rate">Hourly rate, $ (made up)</label><input id="rate" type="number" inputmode="decimal" min="1" max="500" step="1" aria-describedby="rate-problem"><p class="problem" id="rate-problem" aria-live="polite"></p></div>
+  <div><label for="weeks">Working weeks a year</label><input id="weeks" type="number" inputmode="numeric" min="1" max="52" step="1" aria-describedby="weeks-problem"><p class="problem" id="weeks-problem" aria-live="polite"></p></div>
+  <div><label for="repeats">Minimum repeats</label><input id="repeats" type="number" inputmode="numeric" min="2" max="50" step="1" aria-describedby="repeats-problem"><p class="problem" id="repeats-problem" aria-live="polite"></p></div>
+  <div><label for="role">Role</label><select id="role"><option value="">Everyone</option></select></div>
+  <button type="button" id="reset">Reset</button>
+</section>
+
+<p class="band nothing" id="nothing" hidden>No task repeats that often for this role. Lower the minimum repeats, or choose everyone.</p>
+
+<section class="band results" id="results">
+  <div>
+    <h2>Repeated tasks, best to fix first</h2>
+    <table class="ranking">
+      <thead><tr><th scope="col">Task</th><th scope="col">Worth fixing</th><th scope="col">Times</th><th scope="col">People</th><th scope="col">Hours a week</th><th scope="col">Cost a year</th></tr></thead>
+      <tbody id="ranking"></tbody>
+    </table>
+    <p class="small">Pick a task to see its score, a fix and the log lines behind it.</p>
+  </div>
+  <section id="detail" aria-label="Picked task"></section>
+</section>
+<p class="said" id="said" role="status"></p>
+
+<section class="band fixes-part">
+  <h2>What we would fix first</h2>
+  <div id="fixes" tabindex="-1"></div>
+  <p class="small">Counts the whole team, whatever the role filter says. Hours saved is the task's time multiplied by a guessed share for each kind of fix. It leaves out the time needed to set the fix up.</p>
+</section>
+
+<section class="band" id="evidence-part">
+  <h2 id="evidence-title"></h2>
+  <table class="evidence" id="evidence" tabindex="-1">
+    <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">App</th><th scope="col">What</th><th scope="col">Time</th></tr></thead>
+    <tbody id="evidence-rows"></tbody>
+  </table>
+  <button type="button" id="show-all"></button>
+</section>
+
+<section class="band notes">
+  <div>
+    <h2>How the ranking is made</h2>
+    <ol>
+      <li>Take one week of log lines from a made-up office team of eight. Each line has a role, an app, an action, an item, a start and minutes.</li>
+      <li>Join back to back lines into one piece of work when the subject stays the same and the app changes.</li>
+      <li>Reduce each item to its key words. Numbers, plurals and small words go, and "inv" counts as "invoice".</li>
+      <li>Group work that uses the same apps in the same order and shares at least half of its words.</li>
+      <li>Add up times, people and minutes. Cost is hours, times the rate, times the weeks.</li>
+      <li>Score each task: up to 70 points for time, 20 for repeats and 10 for people, each compared with the biggest in the list.</li>
+    </ol>
+    <p>These are plain rules, not AI. The hourly rate changes the cost but never the order.</p>
+  </div>
+  <div>
+    <h2>Long jobs left out on purpose</h2>
+    <p>These took hours but happened once, so they are not repeated work.</p>
+    <ul id="one-offs"></ul>
+    <h2>What this cannot tell you</h2>
+    <p>Whether a task is useful, or why people do it. The rules also miss some odd wordings, and then a piece of a task can show up as its own small entry. A cost a year also assumes every week looks like this one. In a small team a role can point to one person, so agree with people first on what gets logged and who sees it.</p>
+  </div>
+  <div>
+    <h2>The same numbers in an assistant</h2>
+    <p>A small MCP server gives an AI assistant the same analysis. It has four tools:</p>
+    <ul>
+      <li>List the repeated tasks</li>
+      <li>Show the log lines behind one</li>
+      <li>Estimate what a fix could save</li>
+      <li>Propose a fix, which waits for a person</li>
+    </ul>
+    <p>It has no tool that approves anything. It runs on your own computer, and this page does not call it.</p>
+  </div>
+</section>
+</main>
+<script>/* SCRIPT */</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "repeat-work-report",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Work sample: finds repeated work in a made-up activity log and shows its cost, on a page and through an MCP server.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "data": "node scripts/write-log.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts",
+    "mcp": "node src/mcp/server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "typescript": "7.1.2"
+  }
+}
